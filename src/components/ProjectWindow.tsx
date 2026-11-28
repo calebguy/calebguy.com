@@ -9,8 +9,16 @@ interface ProjectWindowProps {
 const WINDOW_MARGIN = 12;
 const MOBILE_BREAKPOINT = 768;
 
+function isBackdropPointer(event: PointerEvent<HTMLDialogElement>) {
+	if (event.target !== event.currentTarget) return false;
+	const bounds = event.currentTarget.getBoundingClientRect();
+	return event.clientX < bounds.left || event.clientX > bounds.right ||
+		event.clientY < bounds.top || event.clientY > bounds.bottom;
+}
+
 export default function ProjectWindow({ project, onClose }: ProjectWindowProps) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
+	const backdropPointerRef = useRef<number | null>(null);
 	const dragRef = useRef<{ pointerId: number; offsetX: number; offsetY: number } | null>(null);
 	const url = new URL(project.url);
 	const videoId = url.hostname === "youtu.be" ? url.pathname.slice(1) : null;
@@ -76,19 +84,50 @@ export default function ProjectWindow({ project, onClose }: ProjectWindowProps) 
 		if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
 	}
 
+	function startBackdropPress(event: PointerEvent<HTMLDialogElement>) {
+		backdropPointerRef.current = event.isPrimary && event.button === 0 && isBackdropPointer(event)
+			? event.pointerId
+			: null;
+	}
+
+	function finishBackdropPress(event: PointerEvent<HTMLDialogElement>) {
+		const startedOnBackdrop = backdropPointerRef.current === event.pointerId;
+		backdropPointerRef.current = null;
+		if (startedOnBackdrop && isBackdropPointer(event)) onClose();
+	}
+
 	return (
 		<dialog
 			ref={dialogRef}
 			className={`project-window${videoId || project.previewVideo ? " project-window--video" : ""}`}
 			aria-label={project.name}
 			onCancel={(event) => { event.preventDefault(); onClose(); }}
+			onPointerDown={startBackdropPress}
+			onPointerUp={finishBackdropPress}
+			onPointerCancel={() => { backdropPointerRef.current = null; }}
 			onPointerMove={(event) => event.stopPropagation()}
 		>
 			<div className="project-window__texture" aria-hidden="true">
 				<GrainOverlay pointerPosition={null} resizeMode="element" grainScale={14} grainIntensity={0.38} className="absolute inset-0 h-full w-full pointer-events-none mix-blend-overlay" />
 			</div>
 			<header className="project-window__titlebar" onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
-				<button type="button" className="project-window__close" aria-label={`Close ${project.name}`} onClick={onClose} autoFocus>×</button>
+				<a
+					className="project-window__external"
+					href={project.url}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label={`Open ${project.name} in a new tab`}
+					title="Open in a new tab"
+				>
+					<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+						<path d="M5 15 15 5M5 5h10v10" />
+					</svg>
+				</a>
+				<button type="button" className="project-window__close" aria-label={`Close ${project.name}`} onClick={onClose} autoFocus>
+					<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+						<path d="m5 5 10 10M15 5 5 15" />
+					</svg>
+				</button>
 			</header>
 			<div className="project-window__content">
 				{project.previewVideo ? (

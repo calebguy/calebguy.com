@@ -39,7 +39,6 @@ const projects: readonly Project[] = [
 	},
 	{
 		name: "writer",
-		previewVideo: "/projects/writer-preview.mp4",
 		url: "https://writer.place/",
 		year: 2025,
 		description: "write your diary in a rock",
