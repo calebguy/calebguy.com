@@ -66,3 +66,65 @@ body {
   overflow: hidden;
   background: var(--separator-color);
 }
+
+.project-window {
+  --window-frame-size: 52px;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0 var(--window-frame-size) var(--window-frame-size);
+  width: min(1100px, calc(100vw - 48px));
+  height: min(800px, calc(100dvh - 64px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--separator-color);
+  color: var(--text-color, var(--foreground));
+  font-family: "Merchant Copy", monospace;
+  font-size: 22px;
+}
+
+.project-window__texture { position: absolute; inset: 0; pointer-events: none; }
+.project-window__content { position: relative; }
+
+.project-window[open] { display: flex; flex-direction: column; }
+.project-window::backdrop { background: rgb(15 12 18 / 40%); }
+.project-window--video {
+  width: min(960px, calc(100vw - 48px));
+  max-width: calc((100dvh - 24px - 2 * var(--window-frame-size)) * 16 / 9 + 2 * var(--window-frame-size));
+  height: fit-content;
+}
+.project-window__titlebar {
+  position: relative;
+  height: var(--window-frame-size);
+  margin-inline: calc(-1 * var(--window-frame-size));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 4px 6px 4px 16px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.project-window__close { position: relative; margin-left: auto; width: 44px; height: 44px; flex-shrink: 0; border: 0; background: transparent; font-size: 32px; line-height: 1; cursor: pointer; }
+.project-window__close:active { transform: scale(0.97); }
+.project-window :is(button, a):focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.project-window__content { flex: 1; min-height: 0; overflow: hidden; border-radius: 12px; background: #111; }
+.project-window__content :is(iframe, video) { display: block; width: 100%; height: 100%; border: 0; }
+.project-window--video .project-window__content { flex: 0 1 auto; aspect-ratio: 16 / 9; }
+.project-window--video .project-window__content :is(iframe, video) { position: absolute; inset: 0; }
+.project-window[data-dragging] .project-window__titlebar { cursor: grabbing; }
+.project-window[data-dragging] iframe { pointer-events: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .project-window__close:hover { color: white; }
+}
+
+@media (max-width: 767px) {
+  .project-window, .project-window--video { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .project-window:not(.project-window--video) { height: calc(100dvh - 24px); }
+  .project-window__titlebar { cursor: default; touch-action: auto; }
+}

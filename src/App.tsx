@@ -3,7 +3,9 @@ import {
 	Fragment,
 	type MouseEvent,
 	useSyncExternalStore,
+	useState,
 } from "react";
+import ProjectWindow from "./components/ProjectWindow";
 import ColorBackground from "./components/ColorBackground";
 import GrainOverlay from "./components/GrainOverlay";
 
@@ -14,6 +16,7 @@ interface Project {
 	url: string;
 	year: number;
 	description: string;
+	previewVideo?: string;
 }
 
 interface ProjectYearGroup {
@@ -36,6 +39,7 @@ const projects: readonly Project[] = [
 	},
 	{
 		name: "writer",
+		previewVideo: "/projects/writer-preview.mp4",
 		url: "https://writer.place/",
 		year: 2025,
 		description: "write your diary in a rock",
@@ -188,13 +192,10 @@ function Link({ href, onClick, target, children, ...props }: LinkProps) {
 
 interface ProjectLinkProps {
 	project: Project;
+	onOpen: (project: Project) => void;
 }
 
-function ProjectLink({ project }: ProjectLinkProps) {
-	const linkTargetProps = project.url.startsWith("http")
-		? { target: "_blank", rel: "noopener noreferrer" }
-		: {};
-
+function ProjectLink({ project, onOpen }: ProjectLinkProps) {
 	return (
 		<div
 			className="block leading-snug select-none"
@@ -204,7 +205,14 @@ function ProjectLink({ project }: ProjectLinkProps) {
 			}}
 		>
 			<Link
-				{...linkTargetProps}
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-haspopup="dialog"
+				onClick={(event) => {
+					if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+					event.preventDefault();
+					onOpen(project);
+				}}
 				href={project.url}
 				aria-label={`${project.name}: ${project.description}`}
 				className="inline text-2xl md:text-4xl font-normal md:hover:font-bold hover:text-(--text-color-hover)! md:whitespace-nowrap"
@@ -233,27 +241,32 @@ function YearDivider() {
 }
 
 function ProjectLinks({ groups }: { groups: readonly ProjectYearGroup[] }) {
+	const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
 	return (
-		<section
-			id="content"
-			className="flex max-h-dvh flex-col items-start gap-2 overflow-y-auto"
-		>
-			{groups.map((group, index) => (
-				<Fragment key={group.year}>
-					<section className="flex flex-col items-start">
-						<h2 className="mb-1 text-xl md:text-2xl leading-snug select-none text-white opacity-65">
-							{group.year}
-						</h2>
-						<div className="flex flex-col items-start gap-4">
-							{group.projects.map((project) => (
-								<ProjectLink key={project.name} project={project} />
-							))}
-						</div>
-					</section>
-					{index < groups.length - 1 ? <YearDivider /> : null}
-				</Fragment>
-			))}
-		</section>
+		<>
+			<section
+				id="content"
+				className="flex max-h-dvh flex-col items-start gap-2 overflow-y-auto"
+			>
+				{groups.map((group, index) => (
+					<Fragment key={group.year}>
+						<section className="flex flex-col items-start">
+							<h2 className="mb-1 text-xl md:text-2xl leading-snug select-none text-white opacity-65">
+								{group.year}
+							</h2>
+							<div className="flex flex-col items-start gap-4">
+								{group.projects.map((project) => (
+									<ProjectLink key={project.name} project={project} onOpen={setSelectedProject} />
+								))}
+							</div>
+						</section>
+						{index < groups.length - 1 ? <YearDivider /> : null}
+					</Fragment>
+				))}
+			</section>
+			{selectedProject ? <ProjectWindow project={selectedProject} onClose={() => setSelectedProject(null)} /> : null}
+		</>
 	);
 }
 
