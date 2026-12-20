@@ -56,17 +56,6 @@ body {
   padding-right: calc(1rem + env(safe-area-inset-right));
 }
 
-.work-separator {
-  position: relative;
-  display: block;
-  flex-shrink: 0;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  height: 36px;
-  overflow: hidden;
-  background: var(--separator-color);
-}
-
 .project-window {
   --window-frame-size: 36px;
   position: fixed;

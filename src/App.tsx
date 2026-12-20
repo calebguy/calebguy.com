@@ -7,7 +7,6 @@ import {
 } from "react";
 import ProjectWindow from "./components/ProjectWindow";
 import ColorBackground from "./components/ColorBackground";
-import GrainOverlay from "./components/GrainOverlay";
 
 const NAVIGATION_EVENT = "calebguy:navigate";
 
@@ -196,8 +195,8 @@ interface ProjectLinkProps {
 
 function ProjectLink({ project, onOpen }: ProjectLinkProps) {
 	return (
-		<div
-			className="block leading-snug select-none"
+		<span
+			className="inline leading-snug select-none"
 			style={{
 				color: "var(--text-color)",
 				fontFamily: "'Merchant Copy', monospace",
@@ -214,27 +213,14 @@ function ProjectLink({ project, onOpen }: ProjectLinkProps) {
 				}}
 				href={project.url}
 				aria-label={`${project.name}: ${project.description}`}
-				className="inline text-2xl md:text-4xl font-normal md:hover:font-bold hover:text-(--text-color-hover)! md:whitespace-nowrap"
+				className="inline text-3xl md:text-5xl font-normal md:hover:font-bold hover:text-(--text-color-hover)!"
 			>
 				{project.name}
 			</Link>
-			<span className="block md:inline md:ml-2 text-xl md:text-2xl opacity-65 text-white">
+			{" "}
+			<span className="text-2xl md:text-3xl opacity-65 text-white">
 				{project.description}
 			</span>
-		</div>
-	);
-}
-
-function YearDivider() {
-	return (
-		<span aria-hidden="true" className="work-separator">
-			<GrainOverlay
-				pointerPosition={null}
-				resizeMode="element"
-				grainScale={14}
-				grainIntensity={0.38}
-				className="absolute inset-0 h-full w-full pointer-events-none mix-blend-overlay"
-			/>
 		</span>
 	);
 }
@@ -246,22 +232,21 @@ function ProjectLinks({ groups }: { groups: readonly ProjectYearGroup[] }) {
 		<>
 			<section
 				id="content"
-				className="flex max-h-dvh flex-col items-start gap-2 overflow-y-auto"
+				className="max-h-dvh overflow-y-auto break-all text-3xl md:text-5xl leading-snug"
 			>
-				{groups.map((group, index) => (
-					<Fragment key={group.year}>
-						<section className="flex flex-col items-start">
-							<h2 className="mb-1 text-xl md:text-2xl leading-snug select-none text-white opacity-65">
-								{group.year}
-							</h2>
-							<div className="flex flex-col items-start gap-4">
-								{group.projects.map((project) => (
-									<ProjectLink key={project.name} project={project} onOpen={setSelectedProject} />
-								))}
-							</div>
-						</section>
-						{index < groups.length - 1 ? <YearDivider /> : null}
-					</Fragment>
+				{groups.map((group) => (
+					<section key={group.year} className="inline">
+						<h2 className="inline text-3xl md:text-5xl leading-snug select-none text-white opacity-65">
+							{group.year}
+						</h2>
+						{" "}
+						{group.projects.map((project) => (
+							<Fragment key={project.name}>
+								<ProjectLink project={project} onOpen={setSelectedProject} />
+								{" "}
+							</Fragment>
+						))}
+					</section>
 				))}
 			</section>
 			{selectedProject ? <ProjectWindow project={selectedProject} onClose={() => setSelectedProject(null)} /> : null}
