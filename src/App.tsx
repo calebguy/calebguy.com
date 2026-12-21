@@ -5,6 +5,7 @@ import {
 	useSyncExternalStore,
 	useState,
 } from "react";
+import { prepareProjectConnection } from "./utils/projectEmbed";
 import ProjectWindow from "./components/ProjectWindow";
 import ColorBackground from "./components/ColorBackground";
 
@@ -206,6 +207,9 @@ function ProjectLink({ project, onOpen }: ProjectLinkProps) {
 				target="_blank"
 				rel="noopener noreferrer"
 				aria-haspopup="dialog"
+				onPointerEnter={() => prepareProjectConnection(project.url)}
+				onFocus={() => prepareProjectConnection(project.url)}
+				onPointerDown={() => prepareProjectConnection(project.url)}
 				onClick={(event) => {
 					if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 					event.preventDefault();
@@ -218,7 +222,7 @@ function ProjectLink({ project, onOpen }: ProjectLinkProps) {
 				{project.name}
 			</Link>
 			{" "}
-			<span className="text-2xl md:text-3xl opacity-65 text-white">
+			<span className="text-xl md:text-3xl opacity-65 text-white">
 				{project.description}
 			</span>
 		</span>
@@ -232,11 +236,11 @@ function ProjectLinks({ groups }: { groups: readonly ProjectYearGroup[] }) {
 		<>
 			<section
 				id="content"
-				className="max-h-dvh overflow-y-auto break-all text-3xl md:text-5xl leading-snug"
+				className="max-h-dvh overflow-y-auto break-normal md:break-all text-3xl md:text-5xl leading-snug"
 			>
 				{groups.map((group) => (
-					<section key={group.year} className="inline">
-						<h2 className="inline text-3xl md:text-5xl leading-snug select-none text-white opacity-65">
+					<section key={group.year} className="block mt-6 first:mt-0 md:inline md:mt-0">
+						<h2 className="block mb-1 md:inline md:mb-0 text-3xl md:text-5xl leading-snug select-none text-white opacity-65">
 							{group.year}
 						</h2>
 						{" "}

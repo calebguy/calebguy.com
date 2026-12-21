@@ -1,4 +1,5 @@
-import { type PointerEvent, useEffect, useRef } from "react";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
+import { getProjectEmbed } from "../utils/projectEmbed";
 import GrainOverlay from "./GrainOverlay";
 
 interface ProjectWindowProps {
@@ -20,11 +21,15 @@ export default function ProjectWindow({ project, onClose }: ProjectWindowProps) 
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const backdropPointerRef = useRef<number | null>(null);
 	const dragRef = useRef<{ pointerId: number; offsetX: number; offsetY: number } | null>(null);
-	const url = new URL(project.url);
-	const videoId = url.hostname === "youtu.be" ? url.pathname.slice(1) : null;
-	const embedUrl = videoId
-		? `https://www.youtube-nocookie.com/embed/${videoId}?playsinline=1&rel=0`
-		: project.url;
+	const { videoId, src: embedUrl } = getProjectEmbed(project.url);
+	const [isLoading, setIsLoading] = useState(true);
+	const [isSlow, setIsSlow] = useState(false);
+
+	useEffect(() => {
+		if (!isLoading) return;
+		const timeout = window.setTimeout(() => setIsSlow(true), 10000);
+		return () => window.clearTimeout(timeout);
+	}, [isLoading]);
 
 	useEffect(() => {
 		const dialog = dialogRef.current;
@@ -131,15 +136,21 @@ export default function ProjectWindow({ project, onClose }: ProjectWindowProps) 
 			</header>
 			<div className="project-window__content">
 				{project.previewVideo ? (
-					<video src={project.previewVideo} controls playsInline preload="metadata" aria-label={`${project.name} preview`} />
+					<video src={project.previewVideo} controls playsInline preload="metadata" onLoadedData={() => setIsLoading(false)} aria-label={`${project.name} preview`} />
 				) : <iframe
 					src={embedUrl}
+					onLoad={() => setIsLoading(false)}
 					title={`${project.name} ${videoId ? "video" : "website"}`}
 					allow="autoplay; encrypted-media; picture-in-picture; fullscreen; camera; microphone"
 					allowFullScreen
 					referrerPolicy="strict-origin-when-cross-origin"
 					sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-presentation"
 				/>}
+				{isLoading ? (
+					<div className="project-window__loading" role="status">
+						{isSlow ? "Still loading · try ↗ to open directly" : `Loading ${project.name}…`}
+					</div>
+				) : null}
 			</div>
 		</dialog>
 	);
