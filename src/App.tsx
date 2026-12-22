@@ -41,7 +41,7 @@ const projects: readonly Project[] = [
 	},
 	{
 		name: "nebula",
-		url: "https://nebula-kappa-rust.vercel.app/",
+		url: "https://nebula.calebguy.com/",
 		year: 2019,
 		description: "music videovideo game",
 	},
@@ -59,7 +59,7 @@ const projects: readonly Project[] = [
 	},
 	{
 		name: "decisions",
-		url: "https://decisions-navy.vercel.app/",
+		url: "https://decisions.calebguy.com/",
 		year: 2019,
 		description: "path sculpture",
 	},
@@ -71,13 +71,13 @@ const projects: readonly Project[] = [
 	},
 	{
 		name: "wordplay",
-		url: "https://youtu.be/hAwZb4hvRwg?si=F0UC0WmlNBtc1g93",
+		url: "https://wordplay.calebguy.com/",
 		year: 2019,
 		description: "playing with _-_-_-_-_",
 	},
 	{
 		name: "painthead",
-		url: "https://painthead.vercel.app/",
+		url: "https://painthead.calebguy.com/",
 		year: 2018,
 		description: "yelling exhibition",
 	},
