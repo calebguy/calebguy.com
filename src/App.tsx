@@ -254,20 +254,29 @@ function Things() {
 	);
 }
 
+function NavigationArrow({ href, label, direction }: { href: string; label: string; direction: "left" | "right" }) {
+	return (
+		<Link
+			href={href}
+			aria-label={label}
+			className="fixed bottom-4 right-4 flex min-h-12 min-w-12 items-center justify-center select-none hover:text-(--text-color-hover)! focus-visible:outline-2 focus-visible:outline-offset-4"
+			style={{ color: "var(--text-color)" }}
+		>
+			<svg viewBox="0 0 24 14" className="w-10 h-auto md:w-12" fill="currentColor" aria-hidden="true" focusable="false">
+				<path
+					d="M14 0h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2h-2v-2h2v-2h2V8H2V6h16V4h-2V2h-2Z"
+					transform={direction === "left" ? "translate(24 0) scale(-1 1)" : undefined}
+				/>
+			</svg>
+		</Link>
+	);
+}
+
 function Blank() {
 	return (
 		<>
 			<ProjectLinks groups={projectYearGroups} />
-			<Link
-				href="/about"
-				className="fixed bottom-4 right-4 text-2xl md:text-4xl leading-snug select-none md:hover:font-bold hover:text-(--text-color-hover)!"
-				style={{
-					color: "var(--text-color)",
-					fontFamily: "'Merchant Copy', monospace",
-				}}
-			>
-				-&gt;
-			</Link>
+			<NavigationArrow href="/about" label="About" direction="right" />
 		</>
 	);
 }
@@ -308,16 +317,7 @@ function About() {
 					x
 				</a>
 			</div>
-			<Link
-				href="/"
-				className="fixed bottom-4 right-4 text-2xl md:text-4xl leading-snug select-none md:hover:font-bold hover:text-(--text-color-hover)!"
-				style={{
-					color: "var(--text-color)",
-					fontFamily: "'Merchant Copy', monospace",
-				}}
-			>
-				&lt;-
-			</Link>
+			<NavigationArrow href="/" label="Back to projects" direction="left" />
 		</div>
 	);
 }
