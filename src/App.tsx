@@ -3,10 +3,7 @@ import {
 	Fragment,
 	type MouseEvent,
 	useSyncExternalStore,
-	useState,
 } from "react";
-import { prepareProjectConnection } from "./utils/projectEmbed";
-import ProjectWindow from "./components/ProjectWindow";
 import ColorBackground from "./components/ColorBackground";
 
 const NAVIGATION_EVENT = "calebguy:navigate";
@@ -16,7 +13,6 @@ interface Project {
 	url: string;
 	year: number;
 	description: string;
-	previewVideo?: string;
 }
 
 interface ProjectYearGroup {
@@ -189,12 +185,7 @@ function Link({ href, onClick, target, children, ...props }: LinkProps) {
 	);
 }
 
-interface ProjectLinkProps {
-	project: Project;
-	onOpen: (project: Project) => void;
-}
-
-function ProjectLink({ project, onOpen }: ProjectLinkProps) {
+function ProjectLink({ project }: { project: Project }) {
 	return (
 		<span
 			className="inline leading-snug select-none"
@@ -206,17 +197,8 @@ function ProjectLink({ project, onOpen }: ProjectLinkProps) {
 			<Link
 				target="_blank"
 				rel="noopener noreferrer"
-				aria-haspopup="dialog"
-				onPointerEnter={() => prepareProjectConnection(project.url)}
-				onFocus={() => prepareProjectConnection(project.url)}
-				onPointerDown={() => prepareProjectConnection(project.url)}
-				onClick={(event) => {
-					if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-					event.preventDefault();
-					onOpen(project);
-				}}
 				href={project.url}
-				aria-label={`${project.name}: ${project.description}`}
+				aria-label={`${project.name}: ${project.description} (opens in a new tab)`}
 				className="inline text-3xl md:text-5xl font-normal md:hover:font-bold hover:text-(--text-color-hover)!"
 			>
 				{project.name}
@@ -230,31 +212,26 @@ function ProjectLink({ project, onOpen }: ProjectLinkProps) {
 }
 
 function ProjectLinks({ groups }: { groups: readonly ProjectYearGroup[] }) {
-	const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
 	return (
-		<>
-			<section
-				id="content"
-				className="max-h-dvh overflow-y-auto break-normal md:break-all text-3xl md:text-5xl leading-snug"
-			>
-				{groups.map((group) => (
-					<section key={group.year} className="block mt-6 first:mt-0 md:inline md:mt-0">
-						<h2 className="block mb-1 md:inline md:mb-0 text-3xl md:text-5xl leading-snug select-none text-white opacity-65">
-							{group.year}
-						</h2>
-						{" "}
-						{group.projects.map((project) => (
-							<Fragment key={project.name}>
-								<ProjectLink project={project} onOpen={setSelectedProject} />
-								{" "}
-							</Fragment>
-						))}
-					</section>
-				))}
-			</section>
-			{selectedProject ? <ProjectWindow project={selectedProject} onClose={() => setSelectedProject(null)} /> : null}
-		</>
+		<section
+			id="content"
+			className="max-h-dvh overflow-y-auto break-normal md:break-all text-3xl md:text-5xl leading-snug"
+		>
+			{groups.map((group) => (
+				<section key={group.year} className="block mt-6 first:mt-0 md:inline md:mt-0">
+					<h2 className="block mb-1 md:inline md:mb-0 text-3xl md:text-5xl leading-snug select-none text-white opacity-65">
+						{group.year}
+					</h2>
+					{" "}
+					{group.projects.map((project) => (
+						<Fragment key={project.name}>
+							<ProjectLink project={project} />
+							{" "}
+						</Fragment>
+					))}
+				</section>
+			))}
+		</section>
 	);
 }
 
