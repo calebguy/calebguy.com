@@ -103,7 +103,7 @@ function ProjectLinks() {
 
 const socialLinks = [
 	{ name: "gh", label: "GitHub", url: "https://github.com/calebguy" },
-	{ name: "gram", label: "Instagram", url: "https://www.instagram.com/caleb__guy/" },
+	{ name: "ig", label: "Instagram", url: "https://www.instagram.com/caleb__guy/" },
 	{ name: "x", label: "X", url: "https://x.com/caleb__guy" },
 ];
 
