@@ -47,32 +47,12 @@ body {
 }
 
 .portfolio-layout {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: 1rem;
-  height: 100dvh;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100dvh;
   padding: 1rem;
   padding-top: calc(1rem + env(safe-area-inset-top));
   padding-bottom: calc(1rem + env(safe-area-inset-bottom));
   padding-left: calc(1rem + env(safe-area-inset-left));
   padding-right: calc(1rem + env(safe-area-inset-right));
-}
-
-.project-viewport {
-  min-width: 0;
-  overflow: auto;
-  scrollbar-gutter: stable;
-  color: var(--text-color);
-}
-
-.project-text {
-  font-size: 1.5rem;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-@media (min-width: 768px) {
-  .project-text {
-    word-break: break-all;
-  }
 }
