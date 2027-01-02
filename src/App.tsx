@@ -60,7 +60,7 @@ const projects: readonly Project[] = [
   {
     "name": "painthead",
     "url": "https://painthead.calebguy.com/",
-    "icon": "/project-icons/painthead-cutout.png"
+    "icon": "/project-icons/painthead-original.png"
   },
   {
     "name": "understanding nothing",
