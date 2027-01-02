@@ -1,58 +1,91 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Merchant Copy";
-  src: url("/fonts/Merchant Copy Doublesize.ttf") format("truetype");
-  font-weight: normal;
+  font-family: "Uncut Sans";
+  src: url("/fonts/uncut-sans/UncutSans-Regular.woff2") format("woff2");
   font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Uncut Sans";
+  src: url("/fonts/uncut-sans/UncutSans-RegularItalic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
 }
 
 :root {
-  --background: hsl(288, 0%, 50%);
-  --foreground: hsl(108, 100%, 75%);
+  --paper: #fff;
+  --ink: #171717;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: "Merchant Copy", monospace;
-  --font-mono: "Merchant Copy", monospace;
+  --font-sans: "Uncut Sans", Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: hsl(288, 0%, 50%);
-    --foreground: hsl(108, 100%, 75%);
-  }
-}
-
-html,
-body,
-#root {
-  min-height: 100dvh;
-}
-
-html,
-body {
-  overflow-x: hidden;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "Merchant Copy", monospace;
-  opacity: 0;
-  transition: opacity 500ms ease-in-out;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
 }
 
-.portfolio-layout {
-  display: flex;
-  align-items: flex-end;
+a { color: inherit; text-decoration: none; }
+a:hover { font-style: italic; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.index-page { position: relative; min-height: 100dvh; }
+
+.index-layout {
   min-height: 100dvh;
-  padding: 1rem;
-  padding-top: calc(1rem + env(safe-area-inset-top));
-  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
-  padding-left: calc(1rem + env(safe-area-inset-left));
-  padding-right: calc(1rem + env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  padding: 80px 24px;
 }
+
+.project-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  font-size: 18px;
+  font-weight: normal;
+  line-height: 2;
+}
+
+.project-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.project-icon {
+  display: block;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.project-links a:hover .project-icon {
+  transform: skewX(-10deg);
+}
+
+.index-footer {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+}
+
+.index-footer nav { display: flex; align-items: center; }
+.index-footer a { display: inline-flex; align-items: center; min-height: 44px; }
