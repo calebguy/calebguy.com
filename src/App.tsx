@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 
 interface Project {
   name: string;
@@ -89,9 +89,14 @@ export default function App() {
   return (
     <div className="index-page">
       <main id="content" className="index-layout">
-        <nav className="project-links" aria-label="Projects">
-          {projects.map((project) => (
+        <nav
+          className="project-links"
+          aria-label="Projects"
+          style={{ "--project-count": projects.length } as CSSProperties}
+        >
+          {projects.map((project, index) => (
             <a key={project.url} href={project.url} target="_blank" rel="noopener noreferrer"
+              style={{ "--project-index": index } as CSSProperties}
               aria-label={`${project.name} (opens in a new tab)`}>
               <img className="project-icon" src={project.icon} alt="" width="28" height="28" />
               <span>{project.name}</span>
